@@ -454,7 +454,7 @@ fun CommunityScreen(
             items(posts) { post ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(12.dp)) {
-                        Text("${post.userName} logged ${post.waterIntake} L", fontWeight = FontWeight.Bold)
+                        Text("${post.userName} logged ${String.format("%.2f", post.waterIntake)} L", fontWeight = FontWeight.Bold)
                         Text(post.statusMessage)
                     }
                 }

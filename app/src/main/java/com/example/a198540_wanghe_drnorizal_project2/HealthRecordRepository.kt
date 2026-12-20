@@ -66,7 +66,9 @@ class HealthRecordRepository(
                 .limit(20)
                 .addSnapshotListener { snapshot, error ->
                     if (error != null) {
-                        close(error)
+                        // 监听出错时不关闭 flow，先推空列表，
+                        // 等 Firestore 恢复（比如规则刚生效）后 listener 还会继续推送
+                        trySend(emptyList())
                         return@addSnapshotListener
                     }
                     val posts = snapshot?.documents?.map { doc ->
